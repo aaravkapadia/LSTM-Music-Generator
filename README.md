@@ -1,10 +1,10 @@
 # LSTM Folk Music Generator
 
-A character-level LSTM neural network that generates original folk music in ABC notation, trained on the Nottingham Music Database. Built with PyTorch with full experiment tracking via CometML.
+A character-level LSTM neural network that generates original folk music in ABC notation. Built via PyTorch with experiment tracking on CometML.
 
 ## How It Works
 
-The model treats music as a sequence of characters in [ABC notation](https://abcnotation.com/) — a text-based format for representing sheet music. It learns the statistical structure of folk melodies character by character, then generates new music autoregressively from a seed string.
+The model treats music as a sequence of characters in abc notation, a text-based format for representing sheet music. It learns the structure of the folk music character by character, then generates new music autoregressively.
 
 **Architecture:**
 - Character embedding layer (256-dim)
@@ -12,7 +12,7 @@ The model treats music as a sequence of characters in [ABC notation](https://abc
 - Linear projection to vocab size
 - Trained with cross-entropy loss + gradient clipping (max norm 5.0)
 
-**Pipeline:** Raw ABC text → character vocab → vectorized sequences → LSTM training → text generation → ABC sanitization → MIDI export
+**Pipeline:** Raw ABC text -> character vocab -> vectorized sequences -> LSTM training -> text generation -> ABC sanitization -> MIDI export
 
 ## Project Structure
 
@@ -72,15 +72,12 @@ Output is saved as both `.abc` and `.mid` in `outputs/`.
 ## Hyperparameters
 
 All hyperparameters are in `config.py`:
-
-| Parameter | Default | Description |
-|-----------|---------|-------------|
-| `epochs` | 1000 | Training steps |
-| `batch_size` | 8 | Sequences per batch |
-| `seq_length` | 100 | Characters per sequence |
-| `learning_rate` | 1e-3 | Adam learning rate |
-| `embedding_dim` | 256 | Character embedding size |
-| `hidden_size` | 1024 | LSTM hidden units |
+`epochs`: 1000 
+`batch_size`: 8
+`seq_length`: 100 
+`learning_rate`: 1e-3 
+`embedding_dim`: 256
+`hidden_size`: 1024
 
 ## Experiment Tracking
 
@@ -89,12 +86,13 @@ Training metrics are logged to [CometML](https://www.comet.com/). Set your `COME
 ## Example Output
 
 ```
-X:1
-T:Generated Tune
-M:4/4
+X:9
+T:EGad' e
+Z: d:dcce26
+M:C
 L:1/8
-K:G
-|:GFG2 ABcA|BGAF GFED|...
+K:F Ma
+B|A3B ABde|f3e dBAF|EFGB ABde|fdec d2:|...
 ```
 
 ## Tech Stack

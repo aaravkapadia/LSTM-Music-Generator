@@ -1,0 +1,31 @@
+# Environment
+.env
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+
+# Model checkpoints (can be large)
+training_checkpoints/
+
+# Generated outputs
+outputs/
+
+# Data files
+data/*.abc
+data/*.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
